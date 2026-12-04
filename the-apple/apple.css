@@ -104,6 +104,8 @@ h1{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:clamp(1.9rem
   .bk .pg > .fig:has(.desc){flex-direction:column;align-items:stretch}
   .bk .pg > .fig:has(.desc) img{width:100%}
   .bk .tlrow > .wm{zoom:1.6}
+  .bk div[style*="position:relative"] > div[style*="position:absolute"]{position:static!important;width:auto!important;margin:0 0 6px}
+  .bk div[style*="position:relative"]{display:flex;flex-direction:column-reverse}
   .bk .db{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
   .bk .db::before{content:"Swipe sideways to see the whole chart \203A";display:block;font-size:9px;color:#8a857a;margin:0 0 2px}
   .bk .db .dbr{min-width:440px}
