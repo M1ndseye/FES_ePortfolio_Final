@@ -21,7 +21,7 @@ h1{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:clamp(1.9rem
 .bk .mq{margin-top:8px}
 .bk a.ctr{color:inherit;text-decoration:none}
 .bk a.ctr:hover span{text-decoration:underline}
-.bk img{max-width:100%}
+.bk img{max-width:100%;object-fit:contain}
 .bk .dbk{flex-wrap:wrap}
 .qa{margin-top:22px;display:flex;flex-direction:column;gap:16px}
 .fact,.yt{border-radius:12px;padding:18px 20px}
@@ -104,7 +104,13 @@ h1{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:clamp(1.9rem
   .bk .pg > .fig:has(.desc){flex-direction:column;align-items:stretch}
   .bk .pg > .fig:has(.desc) img{width:100%}
   .bk .tlrow > .wm{zoom:1.6}
-  .hero{grid-template-columns:120px 1fr;gap:16px;align-items:start}
+  .bk .db{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .bk .db::before{content:"Swipe sideways to see the whole chart \203A";display:block;font-size:9px;color:#8a857a;margin:0 0 2px}
+  .bk .db .dbr{min-width:440px}
+  .bk .dbk{flex-wrap:wrap;gap:4px 14px;white-space:normal}
+  .allp{white-space:nowrap}
+  .hero{grid-template-columns:1fr}
+  .hero img{width:150px}
   .how{grid-template-columns:1fr}
   .pnav{gap:8px}
   .pn{padding:12px 10px;gap:8px;min-height:84px}
