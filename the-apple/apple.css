@@ -121,3 +121,4 @@ h1{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:clamp(1.9rem
   .pn small{font-size:.68rem}
   .grp .tg{display:none}
 }
+.bk div[style*="border:1.5px dashed"]{display:none}
