@@ -122,3 +122,6 @@ h1{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:clamp(1.9rem
   .grp .tg{display:none}
 }
 .bk div[style*="border:1.5px dashed"]{display:none}
+/* second half of a two-page spread on one web page */
+.bk .pg h2.sp2{font-family:'Zilla Slab',Georgia,serif;font-size:1.5rem;line-height:1.2;margin:34px 0 4px;padding-top:22px;border-top:2px solid #1d1d1b;scroll-margin-top:80px}
+.bk .pg h2.sp2 + p.pst{margin-top:0;margin-bottom:10px;color:#55524c}
