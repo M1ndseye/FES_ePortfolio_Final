@@ -125,3 +125,18 @@ h1{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:clamp(1.9rem
 /* second half of a two-page spread on one web page */
 .bk .pg h2.sp2{font-family:'Zilla Slab',Georgia,serif;font-size:1.5rem;line-height:1.2;margin:34px 0 4px;padding-top:22px;border-top:2px solid #1d1d1b;scroll-margin-top:80px}
 .bk .pg h2.sp2 + p.pst{margin-top:0;margin-bottom:10px;color:#55524c}
+/* picture cards whose image sits beside the title in print: stack them full width on the web */
+.bk .im.fig > div[style*="display:flex"]{flex-direction:column !important;align-items:stretch !important;gap:8px !important}
+.bk .im.fig > div[style*="display:flex"] > img{width:100% !important;max-height:none !important}
+/* p. 60: picture above, roomy fill-in lines, legible budget bar */
+.bk .wrapR .fr{float:none !important;width:min(320px,70%) !important;margin:0 auto 12px !important}
+.bk .ln{height:30px !important;margin:4px 0 16px !important;font-size:1.1rem;line-height:30px}
+.bk div:has(> .sga){height:auto !important;min-height:56px;font-size:.78rem !important}
+.bk .sga span,.bk .sgb span{padding:6px 2px}
+.bk .sgc span,.bk .sge span{font-size:0}
+.bk .sgc span::after{content:"9%";font-size:.8rem}
+.bk .sge span::after{content:"21%";font-size:.8rem}
+.bk .sgleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;margin:2px 0 10px;color:#3a3833}
+.bk .sgleg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px solid #1d1d1b}
+@media (max-width:520px){.bk .sga span,.bk .sgb span{font-size:.85em}}
+.bk .sgn span{left:auto !important;right:0;transform:none !important}
