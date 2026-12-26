@@ -109,6 +109,21 @@
         el.preload = "metadata"; if (poster) el.poster = poster;
         el.src = scene.dataset.video;
         media.appendChild(el);
+        if (scene.dataset.videoNext) {
+          /* short clip loops while the longer one downloads, then hands off at the end of a loop */
+          var nx = document.createElement("video"), ready = false;
+          nx.muted = true; nx.loop = true; nx.playsInline = true; nx.setAttribute("playsinline", ""); nx.setAttribute("aria-hidden", "true");
+          nx.preload = "auto"; nx.style.opacity = "0"; nx.style.transition = "opacity .6s ease";
+          nx.addEventListener("canplaythrough", function () { ready = true; }, { once: true });
+          nx.src = scene.dataset.videoNext; media.appendChild(nx); nx.load();
+          var first = el; first.loop = false;
+          first.addEventListener("ended", function () {
+            if (!ready) { first.currentTime = 0; if (!paused) first.play().catch(function () {}); return; }
+            el = nx; nx.currentTime = 0; nx.style.opacity = "1";
+            if (!paused) nx.play().catch(function () {});
+            setTimeout(function () { first.remove(); }, 700);
+          });
+        }
       } else if (scene.dataset.youtube) {
         var id = scene.dataset.youtube;
         el = document.createElement("iframe");
