@@ -99,7 +99,7 @@
   scenes.forEach(function (scene) {
     var media = scene.querySelector(".scene__media");
     var poster = scene.getAttribute("data-poster");
-    var loaded = false, el = null;
+    var loaded = false, el = null, onScreen = false;
     function load() {
       if (loaded || reduce) return;
       loaded = true;
@@ -109,21 +109,7 @@
         el.preload = "metadata"; if (poster) el.poster = poster;
         el.src = scene.dataset.video;
         media.appendChild(el);
-        if (scene.dataset.videoNext) {
-          /* short clip loops while the longer one downloads, then hands off at the end of a loop */
-          var nx = document.createElement("video"), ready = false;
-          nx.muted = true; nx.loop = true; nx.playsInline = true; nx.setAttribute("playsinline", ""); nx.setAttribute("aria-hidden", "true");
-          nx.preload = "auto"; nx.style.opacity = "0"; nx.style.transition = "opacity .6s ease";
-          nx.addEventListener("canplaythrough", function () { ready = true; }, { once: true });
-          nx.src = scene.dataset.videoNext; media.appendChild(nx); nx.load();
-          var first = el; first.loop = false;
-          first.addEventListener("ended", function () {
-            if (!ready) { first.currentTime = 0; if (!paused) first.play().catch(function () {}); return; }
-            el = nx; nx.currentTime = 0; nx.style.opacity = "1";
-            if (!paused) nx.play().catch(function () {});
-            setTimeout(function () { first.remove(); }, 700);
-          });
-        }
+        if (scene.dataset.videoNext) chain(el, scene.dataset.videoNext);
       } else if (scene.dataset.youtube) {
         var id = scene.dataset.youtube;
         el = document.createElement("iframe");
@@ -132,8 +118,32 @@
         media.appendChild(el);
       }
     }
+    // data-video-next: play a second clip after the first, then start over.
+    // The second clip downloads only once the first is playing; if it isn't ready, the first repeats.
+    function chain(first, src) {
+      var second = null;
+      first.loop = false;
+      function swap(from, to) {
+        if (!to || to.error || to.readyState < 3) { to = from; }
+        to.currentTime = 0;
+        el = to;
+        if (to !== from) { second.classList.toggle("is-on", to === second); }
+        if (onScreen && !paused) to.play().catch(function () {});
+      }
+      first.addEventListener("playing", function () {
+        if (second) return;
+        second = document.createElement("video");
+        second.muted = true; second.playsInline = true; second.setAttribute("playsinline", ""); second.setAttribute("aria-hidden", "true");
+        second.className = "scene__next"; second.preload = "auto"; second.src = src;
+        second.addEventListener("ended", function () { swap(second, first); });
+        media.appendChild(second);
+        second.load();
+      });
+      first.addEventListener("ended", function () { swap(first, second); });
+    }
     var paused = false;
     function play(on) {
+      onScreen = on;
       if (!el || paused) return;
       if (el.tagName === "VIDEO") { if (on) { var p = el.play(); if (p && p.catch) p.catch(function () {}); } else el.pause(); }
     }
